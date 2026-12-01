@@ -131,33 +131,8 @@ where p.pizza_id="bbq_ckn_m" and p2.pizza_id="bbq_ckn_s" and p3.pizza_id="bbq_ck
 return p.price - p2.price as MdifferenceS, p3.price - p2.price as LdifferenceM,
 p3.price - p.price as LdifferenceS
 
-//creating node
-CREATE (o:Order {date:date('2015-01-01'), time: time.realtime(), order_id:8888})
-
-//deleting node
-MATCH (o:Order {order_id: 8888})
-WHERE NOT (o)--()
-DELETE o;
-
-//creating relationship property
-MATCH (p:Pizza)-[r:OF_TYPE]->(pt:PizzaType)
-SET r.note='connecting pizza ' + p.pizza_id + 'with type ' + pt.pizza_type_id;
-
-//deleting relationship property
-MATCH ()-[r:OF_TYPE]->()
-REMOVE r.note;
-
-//getting relationship property
-MATCH (p:Pizza)-[r:OF_TYPE]->(pt:PizzaType)
-RETURN r.note;
-
 //all orders with pizzas more expensive than -
 MATCH (o:Order)-[:HAS_DETAILS]->(od:OrderDetails)-[:FOR_PIZZA]->(p:Pizza)
 WITH o, collect(p.price) AS prices
 WHERE all(price IN prices WHERE price > 10)
 RETURN o.order_id;
-
-//why order details as node
-match (o:Order{order_id:'2'})-[:HAS_DETAILS]->(od:OrderDetails)-[:FOR_PIZZA]->(p:Pizza)
-with od.order_details_id as details, p.pizza_id as pizza
-return details, pizza

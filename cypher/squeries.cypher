@@ -15,14 +15,12 @@ RETURN od.quantity
 ORDER BY od.quantity ASC
 
 //q4 five bestseller pizzas
-//through relation, OrderDetails doesnt have pizza_id attribute
 MATCH (od:OrderDetails)-[:FOR_PIZZA]->(p:Pizza)
 RETURN p.pizza_id AS pizza_id, sum(od.quantity) AS sold_count
 ORDER BY sold_count DESC
 LIMIT 5;
 
 //q5: annual income
-//going through quantity in OrderDetails over relation with Order - date and Pizza price
 //price * quantity
 MATCH (o:Order)-[:HAS_DETAILS]->(od:OrderDetails)-[:FOR_PIZZA]->(p:Pizza)
 RETURN o.date.year AS year,
